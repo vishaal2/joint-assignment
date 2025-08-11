@@ -1,0 +1,62 @@
+-- Create tables
+Create Table Employees (
+  emp_id Int,
+  name Varchar(50),
+  dept_id Int Null
+);
+
+Create Table Departments (
+  dept_id Int,
+  dept_name Varchar(50)
+);
+
+-- Insert sample data
+Insert Into Employees (emp_id, name, dept_id) Values
+(1, 'Ravi', 101),
+(2, 'Priya', 102),
+(3, 'Karan', 101),
+(4, 'Anjali', 103),
+(5, 'Manish', Null);
+
+Insert Into Departments (dept_id, dept_name) Values
+(101, 'IT'),
+(102, 'HR'),
+(103, 'Finance'),
+(104, 'Marketing');
+
+
+
+
+-- 1. Employees in the IT department
+Select e.emp_id, e.name, d.dept_name
+From Employees e
+Inner Join Departments d On e.dept_id = d.dept_id
+Where d.dept_name = 'IT';
+
+-- 3. Departments with no employees
+Select d.dept_id, d.dept_name
+From Departments d
+Left Join Employees e On d.dept_id = e.dept_id
+Where e.emp_id Is Null;
+
+-- 4. Each employee with every department (cross join)
+Select e.name, d.dept_name
+From Employees e
+Cross Join Departments d;
+
+-- 5. All employees and all departments (full outer join simulation)
+Select e.name, d.dept_name
+From Employees e
+Left Join Departments d On e.dept_id = d.dept_id
+
+Union
+
+Select e.name, d.dept_name
+From Employees e
+Right Join Departments d On e.dept_id = d.dept_id;
+
+-- 6. Employees without a department
+Select e.emp_id, e.name
+From Employees e
+Left Join Departments d On e.dept_id = d.dept_id
+Where d.dept_id Is Null;
